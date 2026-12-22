@@ -1,0 +1,31 @@
+Punjabi Samaan Record – Firestore Rules Reference
+
+ਇਹ Rules ਪਹਿਲਾਂ user ਵੱਲੋਂ ਦਿੱਤੀਆਂ Rules ਦੇ ਅਨੁਸਾਰ ਹਨ। Firebase Console ਵਿੱਚ ਮੌਜੂਦਾ Published Rules ਖੁਦ ਚੈੱਕ ਕਰੋ; ਇਸ ਫਾਈਲ ਨਾਲ ਆਪਣੇ ਆਪ Rules deploy ਨਹੀਂ ਹੁੰਦੀਆਂ।
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid in [
+          "Ty03pPxOU4PIpVEeGQFYBmlDIcn1",
+          "E1JF8TzhpGa2Xqz4cHOfHBqFVG73"
+        ];
+    }
+    match /records/{recordId} {
+      allow read, write: if isAdmin();
+    }
+    match /settings/{settingId} {
+      allow read, write: if isAdmin();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+ਸੁਰੱਖਿਆ ਨੋਟ:
+- Firebase Web API key client configuration ਦਾ ਹਿੱਸਾ ਹੈ; Service Account private key ਕਦੇ ਵੀ HTML/ZIP ਵਿੱਚ ਨਾ ਰੱਖੋ।
+- ਇਹ Rules ਦੋ UID ਨੂੰ records ਅਤੇ settings ਪੜ੍ਹਨ/ਲਿਖਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦੀਆਂ ਹਨ। ਇਹ ਆਪਣੇ ਆਪ app ਦੀ business-level validation ਜਾਂ data integrity enforce ਨਹੀਂ ਕਰਦੀਆਂ।
+- Rules ਨੂੰ Firebase Console ਵਿੱਚ Publish ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ Project ID ਅਤੇ ਦੋਵੇਂ Admin UID ਅੱਖਰ-ਅੱਖਰ ਮਿਲਾਓ।
+- Test accounts ਨਾਲ unauthorized account, signed-out access ਅਤੇ allowed admin access ਤਿੰਨੇ ਟੈਸਟ ਕਰੋ।

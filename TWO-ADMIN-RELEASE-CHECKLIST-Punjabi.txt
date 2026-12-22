@@ -1,0 +1,75 @@
+Punjabi Samaan Record – Version 14
+RELEASE READINESS / TWO-ADMIN TEST CHECKLIST
+
+ਇਹ V14 ਇੱਕ Release-Readiness Test Kit ਹੈ। App source V13 ਤੋਂ ਲਿਆ ਗਿਆ ਹੈ; ਇਸ ਪੈਕੇਜ ਨਾਲ Live GitHub Pages ਆਪਣੇ ਆਪ update ਨਹੀਂ ਹੁੰਦੀ।
+
+ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ
+[ ] ਦੋਵੇਂ Admin Phones 'ਤੇ ਮੌਜੂਦਾ ਐਪ ਖੋਲ੍ਹੋ।
+[ ] Phone A ਤੋਂ Manual JSON Backup ਬਣਾਓ ਅਤੇ ਵੱਖਰੀ ਥਾਂ ਸੰਭਾਲੋ।
+[ ] Phone B ਤੋਂ Manual JSON Backup ਬਣਾਓ ਅਤੇ ਵੱਖਰੀ ਥਾਂ ਸੰਭਾਲੋ।
+[ ] ਦੋਵੇਂ Backup ਫਾਈਲਾਂ ਦੇ ਨਾਮ/ਤਾਰੀਖ ਵੱਖਰੇ ਰੱਖੋ।
+[ ] ਜਦ ਤੱਕ ਦੋਵੇਂ Backup ਸੁਰੱਖਿਅਤ ਨਾ ਹੋਣ, ਕੋਈ Restore ਜਾਂ Live Update ਨਾ ਕਰੋ।
+
+A. Login ਅਤੇ Firestore Rules
+[ ] Admin A ਆਪਣੇ account ਨਾਲ login ਕਰ ਸਕਦਾ ਹੈ।
+[ ] Admin B ਆਪਣੇ account ਨਾਲ login ਕਰ ਸਕਦਾ ਹੈ।
+[ ] Logout ਤੋਂ ਬਾਅਦ protected records ਨਹੀਂ ਖੁੱਲ੍ਹਦੇ।
+[ ] Unknown account ਨੂੰ Firestore Rules ਰੋਕਦੀਆਂ ਹਨ।
+[ ] Rules ਸਿਰਫ਼ ਮਨਜ਼ੂਰਸ਼ੁਦਾ UIDs ਨੂੰ records/settings ਤੱਕ ਪਹੁੰਚ ਦਿੰਦੀਆਂ ਹਨ।
+[ ] Firebase Console ਵਿੱਚ Rules ਦਾ Published status ਅਤੇ project ID verify ਕਰੋ।
+ਨੋਟ: HTML ਵਿੱਚ Rules ਦੀ reference file ਹੋਣਾ, Firebase Console ਵਿੱਚ Rules publish ਹੋਣ ਦਾ ਸਬੂਤ ਨਹੀਂ।
+
+B. Online two-phone sync
+[ ] Phone A 'ਤੇ ਇੱਕ ਸਪਸ਼ਟ TEST customer ਬਣਾਓ।
+[ ] Phone B 'ਤੇ ਉਹ record ਆਉਣ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।
+[ ] Phone B 'ਤੇ ਉਸ test record ਦੀ note/quantity ਬਦਲੋ।
+[ ] Phone A 'ਤੇ ਬਦਲਾਅ ਆਉਣ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।
+[ ] ਇੱਕੋ record ਨੂੰ ਦੋਵੇਂ phones 'ਤੇ ਵੱਖਰੇ ਤਰੀਕੇ ਨਾਲ edit ਕਰਕੇ Conflict behavior ਵੇਖੋ।
+[ ] ਇੱਕ test record delete ਕਰਕੇ ਦੂਜੇ phone 'ਤੇ deletion ਵੇਖੋ।
+[ ] Custom item ਅਤੇ activity entries ਦੋਵੇਂ ਪਾਸਿਆਂ verify ਕਰੋ।
+
+C. Offline / reconnect
+[ ] ਦੋਵੇਂ phones 'ਤੇ ਪਹਿਲਾਂ online sync ਪੂਰਾ ਹੋਣ ਦਿਓ।
+[ ] Phone A ਦਾ internet ਬੰਦ ਕਰਕੇ TEST record ਬਣਾਓ।
+[ ] Phone B ਦਾ internet ਬੰਦ ਕਰਕੇ ਵੱਖਰਾ TEST record ਬਣਾਓ।
+[ ] ਪਹਿਲਾਂ Phone A reconnect ਕਰੋ; sync status ਅਤੇ remote record verify ਕਰੋ।
+[ ] ਫਿਰ Phone B reconnect ਕਰੋ; ਦੋਵੇਂ records ਅਤੇ conflict copies verify ਕਰੋ।
+[ ] App ਬੰਦ/ਖੋਲ੍ਹ ਕੇ pending sync state ਦੀ ਜਾਂਚ ਕਰੋ।
+[ ] ਕੋਈ production record ਗਾਇਬ ਹੋਵੇ ਤਾਂ ਹੋਰ edits ਰੋਕੋ; ਦੋਵੇਂ backups ਸੰਭਾਲੋ।
+
+D. Backup / Restore (ਕੇਵਲ test data)
+[ ] Valid backup import/restore ਕਰੋ।
+[ ] Malformed JSON reject ਹੋਵੇ।
+[ ] Duplicate/missing IDs ਵਾਲਾ backup reject ਜਾਂ ਸੁਰੱਖਿਅਤ ਤਰੀਕੇ ਨਾਲ handle ਹੋਵੇ।
+[ ] Older/newer/equal timestamp records ਦੀ merge behavior verify ਕਰੋ।
+[ ] Restore ਤੋਂ ਪਹਿਲਾਂ recovery snapshot ਬਣੇ।
+[ ] Restore ਤੋਂ ਬਾਅਦ active records, trash, activity, custom items ਅਤੇ conflicts ਦੀ ਤੁਲਨਾ ਕਰੋ।
+[ ] Restore failure ਤੋਂ ਬਾਅਦ local data ਦੀ ਜਾਂਚ ਕਰੋ।
+ਚੇਤਾਵਨੀ: LocalStorage rollback best-effort ਹੈ, atomic guarantee ਨਹੀਂ।
+
+E. Feature regression
+[ ] Multiple handovers ਅਤੇ ਵੱਖਰੀਆਂ handover dates।
+[ ] Partial returns ਅਤੇ repeated return entries।
+[ ] Good / Broken / Damaged / Lost / Not Returned totals।
+[ ] Lost ਅਤੇ Not Returned ਵੱਖਰੇ ਰਹਿਣ।
+[ ] Recently Deleted restore ਅਤੇ permanent delete confirmation।
+[ ] 30-day retention logic।
+[ ] Dashboard totals ਅਤੇ Stock Ledger।
+[ ] QR share ਵਿੱਚ phone/contact number ਨਾ ਹੋਵੇ।
+[ ] PDF / Print ਅਤੇ PNG export।
+[ ] Custom items, search, call, edit ਅਤੇ delete।
+[ ] Light/Dark mode ਅਤੇ PWA install/cache refresh।
+
+Release decision
+[ ] ਦੋਵੇਂ phone backups ਸੰਭਾਲੇ।
+[ ] A–E ਸਾਰੇ tests ਪਾਸ।
+[ ] No unexplained missing/duplicate records.
+[ ] Firebase Rules independently verified.
+[ ] Final ZIP hash recorded.
+[ ] ਤਦ ਹੀ deployment ਦੀ ਮਨਜ਼ੂਰੀ ਦਿਓ।
+
+FAIL ਹੋਣ 'ਤੇ:
+1. Live app update ਨਾ ਕਰੋ।
+2. ਦੋਵੇਂ phones ਤੋਂ ਨਵੇਂ backups ਬਣਾਓ।
+3. Failed step, phone (A/B), time ਅਤੇ error message ਲਿਖੋ।
+4. Password, API private key ਜਾਂ service-account JSON ਕਿਸੇ ਨਾਲ share ਨਾ ਕਰੋ।
