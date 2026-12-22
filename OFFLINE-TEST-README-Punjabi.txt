@@ -17,3 +17,14 @@
 5. ZIP ਵਿੱਚ Firebase rules reference ਦਸਤਾਵੇਜ਼ ਸਿਰਫ਼ ਰੈਫਰੈਂਸ ਵਜੋਂ ਹੈ; ਇਸ Build ਵਿੱਚ Firebase ਨਹੀਂ ਚੱਲਦਾ।
 
 ਇਹ ਟੈਸਟ ਪੈਕੇਜ ਹੈ, Production Approval ਨਹੀਂ। Android ਦੋ-ਫੋਨ ਟੈਸਟ ਇਸ ਵਾਤਾਵਰਣ ਵਿੱਚ ਨਹੀਂ ਕੀਤਾ ਗਿਆ।
+
+
+ਸੁਧਾਰ v15.1: JavaScript ਵਿੱਚ $ DOM helper ਨੂੰ applyTheme() ਤੋਂ ਪਹਿਲਾਂ initialize ਕੀਤਾ ਗਿਆ ਹੈ। ਪਿਛਲੇ v15 ਵਿੱਚ ਇਸ ਕ੍ਰਮ ਕਾਰਨ initialization ਸਮੇਂ ReferenceError ਆਉਂਦਾ ਸੀ ਅਤੇ ਸਾਰੇ UI actions ਰੁਕ ਜਾਂਦੇ ਸਨ। Service Worker cache version ਵੀ ਵਧਾਇਆ ਗਿਆ ਹੈ।
+
+
+ਵਰਜਨ 15.2 ਦੇ ਬਦਲਾਅ:
+- ਜਾਰੀ ਮਾਤਰਾ ਅਤੇ ਬਚਿਆ ਸਮਾਨ: 1 ਤੋਂ 500 ਤੱਕ Dropdown।
+- Pending ਸਮਾਨ ਲਈ Pending / Done (Not Pending) ਚੋਣ; Done ਕਰਨ ਨਾਲ ਸਿਰਫ਼ Pending ਸੂਚੀ ਤੋਂ ਲੁਕਦਾ ਹੈ, ਮੂਲ ਬਾਕੀ ਮਾਤਰਾ ਨਹੀਂ ਬਦਲਦੀ। Done ਨੂੰ ਮੁੜ Pending ਵੀ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।
+- ਇੱਕੋ ਗਾਹਕ/ਫੰਕਸ਼ਨ ਦੀਆਂ ਵੱਖਰੀਆਂ Hand-over ਐਂਟਰੀਆਂ ਮਿਤੀ ਅਨੁਸਾਰ ਇੱਕ ਗਰੁੱਪ ਵਿੱਚ ਦਿਖਦੀਆਂ ਹਨ।
+- ਸਾਰੀਆਂ ਮਿਤੀਆਂ ਦੀਆਂ ਜਾਰੀ ਮਾਤਰਾਵਾਂ ਜੋੜ ਕੇ Customer Summary PNG ਬਣਦੀ ਹੈ।
+- Firebase Sync ਬੰਦ ਹੈ; ਇਹ ਸਥਾਨਕ Offline Test Build ਹੈ।
