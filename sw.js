@@ -1,4 +1,4 @@
-const CACHE = 'punjabi-samaan-offline-v17';
+const CACHE = 'punjabi-samaan-offline-v19';
 
 const FILES = [
   './',
